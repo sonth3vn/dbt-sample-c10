@@ -1,0 +1,83 @@
+version: 2
+
+models:
+  - name: int_pn_sentence_base
+    description: |
+      Intermediate model combining base sentence data for GENERAL.
+      Note: pham_nhan_id is not unique - 1 prisoner can have multiple sentences
+    config:
+      alias: INT_PN_SENTENCE_BASE_DBT
+    
+    columns:
+      - name: pham_nhan_id
+        description: Prisoner ID
+        tests:
+          - not_null
+      
+      - name: ngay_bat
+        description: Sentence start date
+        tests:
+          - not_null
+      
+      - name: an_phat_nam
+        description: Sentence years
+      
+      - name: an_phat_thang
+        description: Sentence months
+      
+      - name: an_phat_ngay
+        description: Sentence days
+      
+      - name: is_chung_than
+        description: "Life sentence flag (1 = yes)"
+        tests:
+          - not_null
+      
+      - name: is_tu_hinh
+        description: "Death sentence flag (1 = yes)"
+        tests:
+          - not_null
+      
+      - name: da_ra_trai
+        description: "Released flag (1 = yes)"
+        tests:
+          - not_null
+      
+      - name: ngay_ra_trai
+        description: Release date
+
+  - name: int_pn_sentence_adjustments
+    description: |
+      Intermediate model with all sentence adjustments for GENERAL.
+      Note: pham_nhan_id is not unique
+    config:
+      alias: INT_PN_SENTENCE_ADJUSTMENTS_DBT
+    
+    columns:
+      - name: pham_nhan_id
+        description: Prisoner ID
+        tests:
+          - not_null
+      
+      - name: tong_giam_nam
+        description: Total years reduced
+      
+      - name: tong_giam_thang
+        description: Total months reduced
+      
+      - name: tong_giam_ngay
+        description: Total days reduced
+      
+      - name: tong_ngay_tron
+        description: Total days escaped
+      
+      - name: tong_ngay_tdc
+        description: Total days suspended
+      
+      - name: tong_ngay_hoan
+        description: Total days postponed
+      
+      - name: da_ra_trai
+        description: "Released flag (1 = yes)"
+        tests:
+          - not_null

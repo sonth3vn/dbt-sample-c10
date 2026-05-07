@@ -1,0 +1,168 @@
+version: 2
+
+models:
+  - name: stg_pn_thi_hanh_an
+    description: |
+      Staging model for PN_THI_HANH_AN table.
+      Reads from source, parses sentence text, renames columns.
+      
+      Note: pham_nhan_id is not unique - 1 prisoner can have multiple sentences
+    config:
+      alias: STG_PN_THI_HANH_AN_DBT
+    
+    columns:
+      - name: pham_nhan_id
+        description: Prisoner ID (FK to PN_LAI_LICHS)
+        tests:
+          - not_null
+      
+      - name: ngay_bat
+        description: Sentence start date
+        tests:
+          - not_null
+      
+      - name: an_phat_nam
+        description: Sentence years
+        tests:
+          - not_null
+      
+      - name: an_phat_thang
+        description: Sentence months
+        tests:
+          - not_null
+      
+      - name: an_phat_ngay
+        description: Sentence days
+        tests:
+          - not_null
+      
+      - name: is_chung_than
+        description: Life sentence flag
+        tests:
+          - not_null
+      
+      - name: is_tu_hinh
+        description: Death sentence flag
+        tests:
+          - not_null
+      
+      - name: tam_giam_nam
+        description: Temporary detention years
+        tests:
+          - not_null
+
+  - name: stg_tron_trais
+    description: |
+      Staging for TRON_TRAIS table.
+      Aggregates escape records by prisoner.
+    config:
+      alias: STG_TRON_TRAIS_DBT
+    
+    columns:
+      - name: pham_nhan_id
+        description: Prisoner ID
+        tests:
+          - not_null
+      
+      - name: tong_ngay_tron
+        description: Total days escaped
+        tests:
+          - not_null
+      
+      - name: so_lan_tron
+        description: Number of escape incidents
+        tests:
+          - not_null
+
+  - name: stg_tam_dinh_chis
+    description: |
+      Staging for TAM_DINH_CHIS table.
+      Aggregates suspension records by prisoner.
+    config:
+      alias: STG_TAM_DINH_CHIS_DBT
+    
+    columns:
+      - name: pham_nhan_id
+        description: Prisoner ID
+        tests:
+          - not_null
+      
+      - name: tong_ngay_tdc
+        description: Total days suspended
+        tests:
+          - not_null
+      
+      - name: so_lan_tdc
+        description: Number of suspensions
+        tests:
+          - not_null
+
+  - name: stg_hoan_thi_hanh_ans
+    description: |
+      Staging for HOAN_THI_HANH_ANS table.
+      Aggregates postponement records by prisoner.
+    config:
+      alias: STG_HOAN_THI_HANH_ANS_DBT
+    
+    columns:
+      - name: pham_nhan_id
+        description: Prisoner ID
+        tests:
+          - not_null
+      
+      - name: tong_ngay_hoan
+        description: Total days postponed
+        tests:
+          - not_null
+      
+      - name: so_lan_hoan
+        description: Number of postponements
+        tests:
+          - not_null
+
+  - name: stg_giam_thoi_hans
+    description: |
+      Staging for GIAM_THOI_HANS table.
+      Aggregates reduction records by prisoner.
+    config:
+      alias: STG_GIAM_THOI_HANS_DBT
+    
+    columns:
+      - name: pham_nhan_id
+        description: Prisoner ID
+        tests:
+          - not_null
+      
+      - name: tong_giam_nam
+        description: Total years reduced
+        tests:
+          - not_null
+      
+      - name: tong_giam_thang
+        description: Total months reduced
+        tests:
+          - not_null
+      
+      - name: tong_giam_ngay
+        description: Total days reduced
+        tests:
+          - not_null
+      
+      - name: danh_sach_quyet_dinh
+        description: List of decision numbers
+
+  - name: stg_pn_ket_thuc_ra_train
+    description: |
+      Staging for PN_KET_THUC_RA_TRAIS table.
+      Gets release date (most recent record).
+    config:
+      alias: STG_PN_KET_THUC_RA_TRAIN_DBT
+    
+    columns:
+      - name: pham_nhan_id
+        description: Prisoner ID
+        tests:
+          - not_null
+      
+      - name: ngay_ra_trai
+        description: Release date

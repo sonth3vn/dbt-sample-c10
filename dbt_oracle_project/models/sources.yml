@@ -1,0 +1,277 @@
+version: 2
+
+sources:
+  # ============================================================
+  # Nguon tu team dev OLTP - SCHEMA CHIA SE (READ ONLY)
+  # ============================================================
+  
+  - name: qlpn_source
+    description: |
+      Nguon du lieu tu he thong OLTP cua team dev - schema QLPN.
+      
+      Quyen truy cap: Chi SELECT (read-only)
+      Owner: Team Dev OLTP
+    database: PDB1
+    schema: QLPN
+    
+    meta:
+      owner_team: dev_oltp
+      access_type: read_only
+      agreement: frozen_30_days
+
+    tables:
+      # PN_THI_HANH_AN
+      - name: PN_THI_HANH_AN
+        description: Bang thi hanh an - CORE table
+        identifier: PN_THI_HANH_AN
+        
+        columns:
+          - name: ID
+            description: Primary key
+            data_type: number
+            tests:
+              - unique
+              - not_null
+          
+          - name: THA_PNLAI_LICH_ID
+            description: FK to PN_LAI_LICHS
+            data_type: number
+            tests:
+              - not_null
+          
+          - name: THA_NGAY_BAT
+            description: Ngay bat dau thi hanh an
+            data_type: date
+            tests:
+              - not_null
+          
+          - name: THA_AN_PHAT_GOC
+            description: "An phat goc (text: X nam Y thang Z ngay)"
+            data_type: nvarchar2
+          
+          - name: THA_AN_PHAT
+            description: An phat (text)
+            data_type: nvarchar2
+          
+          - name: THA_THOI_GIAN_TAM_GIAM
+            description: Thoi gian tam giam (text)
+            data_type: nvarchar2
+          
+          - name: THA_THOI_GIAN_TAM_GIU
+            description: Thoi gian tam giu (text)
+            data_type: nvarchar2
+          
+          - name: THA_THOI_GIAN_O_TRUOC
+            description: Thoi gian o truoc (text)
+            data_type: nvarchar2
+          
+          - name: IS_DELETED
+            description: Co xoa (0 = active, 1 = deleted)
+            data_type: number
+
+      # PN_LAI_LICHS
+      - name: PN_LAI_LICHS
+        description: Ho so pham nhan
+        identifier: PN_LAI_LICHS
+        
+        columns:
+          - name: ID
+            description: Primary key
+            data_type: number
+            tests:
+              - unique
+              - not_null
+          
+          - name: LL_HO_TEN
+            description: Ho ten pham nhan
+            data_type: nvarchar2
+            tests:
+              - not_null
+          
+          - name: LL_CCCD
+            description: So CCCD/CMND
+            data_type: nvarchar2
+
+      # PN_KET_THUC_RA_TRAIS
+      - name: PN_KET_THUC_RA_TRAIS
+        description: Ket thuc ra trai
+        identifier: PN_KET_THUC_RA_TRAIS
+        
+        columns:
+          - name: ID
+            description: Primary key
+            data_type: number
+            tests:
+              - unique
+              - not_null
+          
+          - name: KTRT_PN_LAI_LICH_ID
+            description: FK to PN_LAI_LICHS
+            data_type: number
+            tests:
+              - not_null
+          
+          - name: KTRT_NGAY_THA
+            description: Ngay tha
+            data_type: date
+          
+          - name: IS_DELETED
+            description: Co xoa
+            data_type: number
+
+      # TRON_TRAIS
+      - name: TRON_TRAIS
+        description: Tron trai - Chi dung trong GENERAL
+        identifier: TRON_TRAIS
+        
+        columns:
+          - name: ID
+            description: Primary key
+            data_type: number
+            tests:
+              - unique
+          
+          - name: PHAM_NHAN_ID
+            description: FK to PN_LAI_LICHS
+            data_type: number
+            tests:
+              - not_null
+          
+          - name: NGAY_TRON
+            description: Ngay tron
+            data_type: date
+          
+          - name: NGAY_BAT_LAI
+            description: Ngay bat lai
+            data_type: date
+          
+          - name: IS_DELETED
+            description: Co xoa
+            data_type: number
+
+      # TAM_DINH_CHIS
+      - name: TAM_DINH_CHIS
+        description: Tam dinh chi
+        identifier: TAM_DINH_CHIS
+        
+        columns:
+          - name: ID
+            description: Primary key
+            data_type: number
+            tests:
+              - unique
+          
+          - name: PHAM_NHAN_ID
+            description: FK to PN_LAI_LICHS
+            data_type: number
+            tests:
+              - not_null
+          
+          - name: TU_NGAY
+            description: Ngay bat dau
+            data_type: date
+          
+          - name: NGAY_LAI
+            description: Ngay tiep tuc
+            data_type: date
+          
+          - name: IS_DELETED
+            description: Co xoa
+            data_type: number
+
+      # HOAN_THI_HANH_ANS
+      - name: HOAN_THI_HANH_ANS
+        description: Hoan thi hanh an
+        identifier: HOAN_THI_HANH_ANS
+        
+        columns:
+          - name: ID
+            description: Primary key
+            data_type: number
+            tests:
+              - unique
+          
+          - name: PHAM_NHAN_ID
+            description: FK to PN_LAI_LICHS
+            data_type: number
+            tests:
+              - not_null
+          
+          - name: NGAY_HOAN
+            description: Ngay hoan
+            data_type: date
+          
+          - name: NGAY_THI_HANH_AN
+            description: Ngay thi hanh an
+            data_type: date
+          
+          - name: IS_DELETED
+            description: Co xoa
+            data_type: number
+
+      # GIAM_THOI_HANS
+      - name: GIAM_THOI_HANS
+        description: Giam thoi han
+        identifier: GIAM_THOI_HANS
+        
+        columns:
+          - name: ID
+            description: Primary key
+            data_type: number
+            tests:
+              - unique
+          
+          - name: PHAM_NHAN_ID
+            description: FK to PN_LAI_LICHS
+            data_type: number
+            tests:
+              - not_null
+          
+          - name: SO_QUYET_DINH
+            description: So quyet dinh
+            data_type: nvarchar2
+          
+          - name: NGAY_QUYET_DINH
+            description: Ngay quyet dinh
+            data_type: date
+          
+          - name: DA_GIAM
+            description: Da giam (text)
+            data_type: nvarchar2
+          
+          - name: MUC_GIAM_ID
+            description: Muc giam (format NNTTDD)
+            data_type: number
+          
+          - name: IS_DELETED
+            description: Co xoa
+            data_type: number
+
+      # DIM_DATETIME
+      - name: DIM_DATETIME
+        description: Bang chieu ngay
+        identifier: DIM_DATETIME
+        
+        columns:
+          - name: DATE_112
+            description: Date in YYYYMMDD format
+            data_type: number
+            tests:
+              - unique
+              - not_null
+          
+          - name: YEAR_ID
+            description: Year ID
+            data_type: number
+          
+          - name: MONTH_ID
+            description: Month ID
+            data_type: number
+          
+          - name: DATETIME
+            description: Date value
+            data_type: date
+          
+          - name: END_OF_MONTH
+            description: End of month date
+            data_type: date

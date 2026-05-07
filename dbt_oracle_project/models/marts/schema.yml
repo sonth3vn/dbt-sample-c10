@@ -1,0 +1,144 @@
+version: 2
+
+models:
+  - name: fct_pn_sinh_con
+    description: |
+      Fact table for sentence calculation - GENERAL.
+      Equivalent to SP_TINH_NGAY_HET_AN_GENERAL.
+      Note: pham_nhan_id is not unique - 1 prisoner can have multiple sentences
+    config:
+      alias: FCT_PN_SINH_CON_DBT
+    
+    columns:
+      - name: pham_nhan_id
+        description: Prisoner ID (FK)
+        tests:
+          - not_null
+      
+      - name: ngay_bat
+        description: Sentence start date
+      
+      - name: an_phat_nam
+        description: Original sentence years
+      
+      - name: an_phat_thang
+        description: Original sentence months
+      
+      - name: an_phat_ngay
+        description: Original sentence days
+      
+      - name: an_thuc_nam
+        description: Actual sentence years (after adjustments)
+      
+      - name: an_thuc_thang
+        description: Actual sentence months (after adjustments)
+      
+      - name: an_thuc_ngay
+        description: Actual sentence days (after adjustments)
+      
+      - name: tong_ngay_da_chap_hanh
+        description: Total days served
+      
+      - name: ngay_het_han
+        description: Sentence end date
+      
+      - name: trang_thai
+        description: Status
+      
+      - name: is_chung_than
+        description: Life sentence flag
+      
+      - name: is_tu_hinh
+        description: Death sentence flag
+      
+      - name: da_ra_trai
+        description: Released flag
+      
+      - name: ngay_ra_trai
+        description: Release date
+      
+      - name: tong_giam_nam
+        description: Total years reduced
+      
+      - name: tong_ngay_tron
+        description: Total days escaped
+      
+      - name: tong_ngay_tdc
+        description: Total days suspended
+      
+      - name: tong_ngay_hoan
+        description: Total days postponed
+      
+      - name: ngay_tinh_toan
+        description: Calculation date
+
+  - name: fct_pn_sinh_con_chuan
+    description: |
+      Fact table for sentence calculation - CHUAN.
+      Equivalent to SP_TINH_NGAY_HET_AN_CHUAN.
+      Note: pham_nhan_id is not unique
+    config:
+      alias: FCT_PN_SINH_CON_CHUAN_DBT
+    
+    columns:
+      - name: pham_nhan_id
+        description: Prisoner ID (FK)
+        tests:
+          - not_null
+      
+      - name: ngay_bat
+        description: Sentence start date
+      
+      - name: an_phat_text
+        description: Original sentence (text)
+      
+      - name: an_phat_nam
+        description: Original sentence years
+      
+      - name: an_phat_thang
+        description: Original sentence months
+      
+      - name: an_phat_ngay
+        description: Original sentence days
+      
+      - name: trang_thai
+        description: Status
+      
+      - name: an_thuc_nam
+        description: Actual sentence years
+      
+      - name: an_thuc_thang
+        description: Actual sentence months
+      
+      - name: an_thuc_ngay
+        description: Actual sentence days
+      
+      - name: ngay_het_han
+        description: Sentence end date
+      
+      - name: tong_ngay_da_chap_hanh
+        description: Total days served
+      
+      - name: da_ra_trai
+        description: Released flag
+      
+      - name: ngay_tha
+        description: Release date
+      
+      - name: is_tu_hinh
+        description: Death sentence flag
+      
+      - name: is_chung_than
+        description: Life sentence flag
+      
+      - name: tong_giam_all_nam
+        description: Total years reduced
+      
+      - name: tong_giam_all_thang
+        description: Total months reduced
+      
+      - name: tong_giam_all_ngay
+        description: Total days reduced
+      
+      - name: ngay_tinh_toan
+        description: Calculation date

@@ -1,0 +1,31 @@
+# ============================================================
+# DBT Profile Configuration for QLPN Oracle Database
+# ============================================================
+
+config:
+  send_usage_analytics: false
+
+qlpn_oracle:
+  target: dev
+  outputs:
+    dev:
+      type: oracle
+      host: localhost
+      port: 11521
+      service: pdb1
+      user: QLPN
+      password: Etc1234
+      schema: QLPN
+      threads: 4
+      connection_string: "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=localhost)(PORT=11521))(CONNECT_DATA=(SERVICE_NAME=pdb1)))"
+
+    prod:
+      type: oracle
+      host: prod-db.example.com
+      port: 1521
+      service: pdb1_prod
+      user: "{{ env_var('DBT_ORACLE_USER') }}"
+      password: "{{ env_var('DBT_ORACLE_PASSWORD') }}"
+      schema: QLPN_REPORTING
+      threads: 8
+      connection_string: "(DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=prod-db.example.com)(PORT=1521))(CONNECT_DATA=(SERVICE_NAME=pdb1_prod)))"

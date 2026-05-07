@@ -1,0 +1,37 @@
+name: 'qlpn_oracle'
+version: '1.0.0'
+config-version: 2
+profile: 'qlpn_oracle'
+
+require-dbt-version: [">=1.5.0", "<2.0.0"]
+
+vars:
+  source_schema: 'QLPN'
+  source_database: 'PDB1'
+  owner_team: 'Reporting Team'
+  owner_email: 'reporting-team@company.com'
+  freshness_warn_after: 12
+  freshness_error_after: 24
+
+on-run-start:
+  - "{{ log('========================================', info=True) }}"
+  - "{{ log('DBT Oracle Project - QLPN Schema', info=True) }}"
+  - "{{ log('Owner: ' ~ var('owner_team'), info=True) }}"
+  - "{{ log('Source Schema: ' ~ var('source_schema'), info=True) }}"
+  - "{{ log('========================================', info=True) }}"
+
+models:
+  qlpn_oracle:
+    +materialized: "view"
+
+tests:
+  +warn_error: false
+  +fail_fast: false
+
+seeds:
+  +quote_columns: false
+
+snapshots:
+  +strategy: 'check'
+  +check_cols: 'all'
+  +invalidate_hard_deleted: true

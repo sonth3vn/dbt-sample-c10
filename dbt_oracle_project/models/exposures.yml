@@ -1,0 +1,103 @@
+version: 2
+
+exposures:
+  # ============================================================
+  # FACT TABLE EXPOSURES
+  # ============================================================
+
+  - name: fct_pn_sinh_con_general
+    description: |
+      Fact table for sentence calculation - TINH_NGAY_HET_AN_GENERAL.
+      Equivalent to SP_TINH_NGAY_HET_AN_GENERAL.
+      
+      Calculations:
+      - AN_THUC = Sentence - Reductions (Tam giam + Tam giu + O truoc + GIAM_THOI_HANS) + Additions (Tron + TDC + Hoan)
+      - DA CHAP HANH = Total time served
+      - NGAY HET HAN = Start date + AN_THUC
+      
+      Differences from CHUAN:
+      - Includes Tron/TDC/Hoan adjustments
+      - Uses THA_AN_PHAT_GOC
+    type: analysis
+    maturity: high
+    owner:
+      name: Reporting Team
+      email: reporting-team@company.com
+    
+    depends_on:
+      - ref('fct_pn_sinh_con')
+    
+    meta:
+      schedule: "0 6 * * *"
+      sla_minutes: 60
+      category: tinh_ngay_het_an_general
+      version: "1.0"
+      upstream_sp: SP_TINH_NGAY_HET_AN_GENERAL
+
+  - name: fct_pn_sinh_con_chuan
+    description: |
+      Fact table for sentence calculation - TINH_NGAY_HET_AN_CHUAN.
+      Equivalent to SP_TINH_NGAY_HET_AN_CHUAN.
+      
+      Calculations:
+      - AN_THUC = Sentence - Reductions (no Tron/TDC/Hoan)
+      - NGAY HET HAN = Start date + AN_THUC (uses ADD_MONTHS)
+      
+      Differences from GENERAL:
+      - No Tron/TDC/Hoan adjustments
+      - Uses THA_AN_PHAT (not THA_AN_PHAT_GOC)
+    type: analysis
+    maturity: high
+    owner:
+      name: Reporting Team
+      email: reporting-team@company.com
+    
+    depends_on:
+      - ref('fct_pn_sinh_con_chuan')
+    
+    meta:
+      schedule: "0 6 * * *"
+      sla_minutes: 60
+      category: tinh_ngay_het_an_chuan
+      version: "1.0"
+      upstream_sp: SP_TINH_NGAY_HET_AN_CHUAN
+
+  # ============================================================
+  # DASHBOARD EXPOSURES
+  # ============================================================
+
+  - name: prisoner_overview_dashboard
+    description: Dashboard for prisoner overview
+    type: dashboard
+    maturity: high
+    owner:
+      name: Reporting Team
+      email: reporting-team@company.com
+    
+    depends_on:
+      - ref('fct_pn_sinh_con')
+      - ref('fct_pn_sinh_con_chuan')
+    
+    meta:
+      refresh_frequency: daily
+      priority: high
+
+  # ============================================================
+  # API EXPOSURES
+  # ============================================================
+
+  - name: sentence_calculation_api
+    description: API endpoint for real-time sentence calculation
+    type: application
+    maturity: medium
+    owner:
+      name: Integration Team
+      email: integration-team@company.com
+    
+    depends_on:
+      - ref('fct_pn_sinh_con')
+      - ref('fct_pn_sinh_con_chuan')
+    
+    meta:
+      endpoint: /api/v1/sentences
+      auth_required: true
